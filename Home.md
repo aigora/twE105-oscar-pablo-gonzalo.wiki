@@ -1,0 +1,2 @@
+# Objetivo y funcionalidad del programa:
+Hemos querido hacer un programa con el cual una empresa que tiene un almacén donde guarde sus productos, pueda tener un registro seguro y controlado de todos los movimientos que en él suceden. El programa se basa en un menú a partir del cual se pueden tener acceso, por ejemplo, al stock actual de productos, precios, facturaciones...etc. 
