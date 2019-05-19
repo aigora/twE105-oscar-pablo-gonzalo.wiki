@@ -107,6 +107,44 @@ Tras ello se comprueban uno a uno todos los datos introducidos para ver si coinc
 				flag = 0;
 			}
 ```
+Después se mete en una condición `if` en la que se ve si la variable `cant` es más pequeña que el número de unidades que hay del producto pedido. A su vez se hacen operaciones para variar la nueva cantidad del fichero y se inicializa un contador `cont` para ir cambiando si se hace más de un pedido a la vez.
+```
+	if(cant <= p[i].cantidad){
+				printf("Tu pedido se ha realizado correctamente\n");
+				cont++;
+				p[i].cantidad -= cant;
+				prec += cant*p[i].precio;
+				lista1[cont] = i+1;
+				lista2[cont] = cant;
+```
+Tras hacer esta acción se muestra por pantalla el pedido actual, el cual se mostrará varios productos si se hace más de uno. Esto es posible gracias a los vectores `lista1` y `lista2` que son capaces de almacer hasta 30 pedidos.
+```
+	printf("Pedido actual:\n");
+				
+				for(j=0; j<30; j++){
+					if(lista1[j] != 0){
+						if(lista2[j] != 0){
+							printf("%s %s %s %s %s %f x %d\n", 
+								p[lista1[j]-1].codigo, p[lista1[j]-1].genero, 
+                                      p[lista1[j]-1].clase, p[lista1[j]-1].tipo, p[lista1[j]-1].marca, 
+                                       p[lista1[j]-1].precio, lista2[j]);
+						}	
+					}
+				}
+				printf("Coste de tu pedido: %f\n", prec);
+			}
+			else
+				printf("Se nos han agotado las unidades de ese producto\n");
+```
+Finalmente pedirá al usuario que teclee 1 si quiere hace otro pedido u otro numero si quiere salir.
+```
+		
+		printf("Introduzca 1 si quiere seguir añadiendo algun producto mas o cualquier otro num para salir, 
+                        gracias.\n");
+		scanf("%d", &flag1);
+		fflush(stdin);
+	}while(flag1 == 1);	
+```
 
 ### Devolución:
 La última función de todas nos muestra por pantalla todos los productos que hay en el stock, tras esto pasa a un bucle que compara el código pedido con todos los demás del stock.
