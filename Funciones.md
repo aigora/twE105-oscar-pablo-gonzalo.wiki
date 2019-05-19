@@ -6,7 +6,7 @@ Las funciones creadas en el programa se utilizan para que cada una de ellas real
 	printf("Pulsa intro para volver al menu\n");
 	while(getchar() != '\n');	
 ```
-En muchos de los bucles utilizados se utilizan `variables `flag` como banderas para poder salir de ellos sin utilizar un `break`.
+En muchos de los bucles utilizados se utilizan `variables `flag` como banderas para poder salir de ellos sin utilizar un `break`. Por esa misma razón se utiliza después para mostrar por pantalla `i-1` ya que la variable `i` aumenta una posición al salir del bucle, debido a que sale por culpa de la bandera.
 
 ```
 	for (i = 0; i < dim-1 && flag == 1; i++) {
@@ -33,7 +33,7 @@ La función stock sólo saca por pantalla todos los prodcutos.
 ### Nuevo producto:
 En esta función creamos un primer bucle para poder ir comprobando si el producto que estamos solicitando integrar no existe, y si no es así inicializamos una variable `cont` a 0 para que no entre en la siguiente condición.
 
-Tras ello pedimos la cantidad y el precio del producto y actualizamos la variable que hay para controlar el numero de filas de nuestro fichero.
+Tras ello pedimos la cantidad y el precio del producto y actualizamos la variable `dim` que hay para controlar el numero de filas de nuestro fichero. Es el único momento en todo el programa en que se actualiza ya que es la única vez que aumentamos las líneas del fichero `Almacen.txt`.
 
 Luego abrimos nuestro fichero y escribimos en él el nuevo producto.
 ```
@@ -42,7 +42,7 @@ Luego abrimos nuestro fichero y escribimos en él el nuevo producto.
 		if(h==NULL)
 			printf("Error al abrir el archivo");
 		
-		fprintf(h,"&i\n",dim);
+		fprintf(h,"%i\n",dim);
 		for(i=0;i<dim-1;i++){
 			fprintf(h,"%s %s %s %s %s %i 
                                 %f\n",p[i].codigo,p[i].genero,p[i].clase,p[i].tipo,p[i].marca,p[i].cantidad,p[i].precio);
@@ -50,14 +50,16 @@ Luego abrimos nuestro fichero y escribimos en él el nuevo producto.
 		fclose(h);
 ```
 
+
 ### Suministrar:
 Para suministrar una nueva cantidad de un producto mostramos por pantalla los productos que tenemos con un bucle for y con otro bucle for comprobamos si el código que se ha introducido existe o no. Si es así, se actualiza una variable `j` a 5 y así poder entra a la siguiente condición.
 
 En este if se hace una suma para poder modificar la cantidad anterior a la nueva y se muestra el resultado.
 ```
-	p[i].cantidad=p[i].cantidad+add;
+	p[i-1].cantidad=p[i-1].cantidad+add;
 		printf("Se ha suministrado exitosamente:\n");
-		printf("%s %s %s %s %s %i", p[i].codigo, p[i].genero, p[i].clase, p[i].tipo, p[i].marca, p[i].cantidad);
+		printf("%s %s %s %s %s %i", p[i-1].codigo, p[i-1].genero, p[i-1].clase, p[i-1].tipo, p[i-1].marca,     
+                       p[i-1].cantidad);
 ```
 Se abre otra vez el fichero para poder modificar en él la nueva cantidad.
 
@@ -71,8 +73,8 @@ for(i=0;i<dim-1 && flag == 1;i++){
 		}
 	}
 	if(j==5)
-		printf("\n%s %s %s %s %s %i %g\n",p[i].codigo, p[i].genero, p[i].clase, p[i].tipo, p[i].marca, 
-                          p[i].cantidad, p[i].precio);
+		printf("\n%s %s %s %s %s %i %f\n",p[i].codigo, p[i-1].genero, p[i-1].clase, p[i-1].tipo, p[i-1].marca, 
+                          p[i-1].cantidad, p[i-1].precio);
 			
 	else
 		printf("\nEl codigo introducido no existe. \n");
@@ -86,7 +88,7 @@ Para modificar un precio de un producto se utiliza el mismo bucle que se ha vist
 		printf("%s %i", p[i].codigo, p[i].precio);
 ```
 ### Pedido
-En la función pedido se empieza rellenando dos vectores con 0. Estos dos vectores son `lista1`, que controlará el número de pedidos que se hagan, y `lista2` que controlará el precio de cada producto que se pide.
+En la función pedido se empieza rellenando dos vectores con 0. Estos dos vectores son `lista1`, que controlará el número de pedidos que se hagan, y `lista2` que controlará la cantidad de cada producto que se pide.
 ```
 	for(j=0; j<30; j++){
 		lista1[j] = 0;
@@ -106,5 +108,23 @@ Tras ello se comprueban uno a uno todos los datos introducidos para ver si coinc
 			}
 ```
 
-
-
+### Devolución:
+La última función de todas nos muestra por pantalla todos los productos que hay en el stock, tras esto pasa a un bucle que compara el código pedido con todos los demás del stock.
+```
+	for(i=0;i<dim-1 && flag==1;i++){
+		if(strcmp(p[i].codigo,scod)==0){
+			v=5;
+			flag=0;
+		}
+	}
+```
+Tras ello se aumenta la cantidad del producto deseado y se actualiza el fichero.
+```
+	fprintf(f,"%i\n",dim);
+		
+		for(i=0;i<dim-1;i++){
+			fprintf(f,"%s %s %s %s %s %i %f\n",p[i].codigo, p[i].genero, p[i].clase, p[i].tipo, p[i].marca, 
+                                p[i].cantidad, p[i].precio);
+		}
+		fclose(f);
+```
